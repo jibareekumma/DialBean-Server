@@ -4,9 +4,12 @@ Django==6.1.4
 django-cors-headers==4.9.0
 djangorestframework==3.18.3
 djangorestframework_simplejwt==5.5.1
+google-auth==2.63.7
 gunicorn==27.0.1
 psycopg==3.3.11
 psycopg-binary==3.3.11
 PyJWT==2.15.1
+python-dotenv==1.2.5
+requests==2.34.2
 sqlparse==0.6.1
 whitenoise==6.12.0

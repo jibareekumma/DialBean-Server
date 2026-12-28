@@ -7,6 +7,7 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from .google import get_google_user
 from .serializers import LoginSerializer, RegisterSerializer, UserSerializer
 
 
@@ -39,6 +40,14 @@ class LoginView(PublicAuthView):
         serializer = LoginSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         return Response(build_session(serializer.validated_data["user"]))
+
+
+class GoogleLoginView(PublicAuthView):
+    def post(self, request):
+        code = request.data.get("code")
+        if request.headers.get("X-Requested-With") != "XmlHttpRequest" or not code:
+            return Response({"detail": "Invalid request."}, status=status.HTTP_400_BAD_REQUEST)
+        return Response(build_session(get_google_user(code)))
 
 
 class MeView(APIView):
